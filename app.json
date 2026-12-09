@@ -1,0 +1,99 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 7346319,
+    "appName": "Lunch Break",
+    "appType": "app",
+    "version": {
+      "code": 6,
+      "name": "0.5.0"
+    },
+    "icon": "icon.png",
+    "vender": "Fra",
+    "description": "Pausa pranzo con intervalli e avvisi sul polso."
+  },
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "4.4.0",
+      "minVersion": "3.0.0"
+    }
+  },
+  "permissions": [
+    "device:os.alarm",
+    "device:os.notification",
+    "device:os.local_storage"
+  ],
+  "targets": {
+    "balance3": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        },
+        "app-service": {
+          "services": [
+            "app-service/alert"
+          ]
+        },
+        "app-widget": {
+          "widgets": [
+            {
+              "path": "app-widget/shortcut",
+              "icon": "icon.png",
+              "name": "Lunch Break",
+              "runtime": {
+                "type": "js"
+              }
+            }
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "name": "Amazfit Balance 3 CN",
+          "deviceSource": 11141376,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "Amazfit Balance 3",
+          "deviceSource": 11141377,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "Amazfit Balance 3",
+          "deviceSource": 11141379,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "it-IT": {
+      "appName": "Lunch Break",
+      "app-widget": {
+        "widgets": [
+          {
+            "name": "Lunch Break"
+          }
+        ]
+      }
+    },
+    "en-US": {
+      "appName": "Lunch Break",
+      "app-widget": {
+        "widgets": [
+          {
+            "name": "Lunch Break"
+          }
+        ]
+      }
+    }
+  },
+  "defaultLanguage": "it-IT"
+}
