@@ -1,10 +1,12 @@
-import { notify } from '@zos/notification'
+import { sendAlert } from '../lib/alert-message'
+import { isRingServiceRunning } from '../lib/ring-service'
 import { playAlertVibration } from '../lib/haptics'
 import { readSession } from '../lib/storage'
 import { getAlerts, getPendingAlert } from '../lib/timing'
 
 AppService({
   onInit(params) {
+    if (isRingServiceRunning()) return
     const app = getApp()
     const launch = app && app._options.globalData
     const payload = params || (launch && launch.launchParams)
@@ -36,17 +38,7 @@ AppService({
       alert = { ...alerts[index], number: index + 1 }
     }
 
-    const final = alert.at === session.end
-    const total = (session.end - session.start) / 60000
-    const lastStage = session.stages.some(stage => stage.at === session.end)
-    const progress = alert.elapsed + ' min trascorsi · ' + (total - alert.elapsed) + ' min rimasti'
-    notify({
-      title: final ? "Time’s up!" : 'Lunch Break · Sveglia ' + alert.number,
-      content: final ? (lastStage ? 'Ultima tappa e pausa concluse.' : 'Pausa pranzo terminata.') : progress,
-      actions: [{ text: 'Apri avviso', file: 'page/index' }],
-      vibrate: 5
-    })
-
-    playAlertVibration(final)
+    sendAlert(session, alert)
+    playAlertVibration(alert.at === session.end)
   }
 })

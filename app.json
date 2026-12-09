@@ -5,8 +5,8 @@
     "appName": "Lunch Break",
     "appType": "app",
     "version": {
-      "code": 7,
-      "name": "0.5.1"
+      "code": 8,
+      "name": "0.6.0"
     },
     "icon": "icon.png",
     "vender": "Fra",
@@ -14,15 +14,16 @@
   },
   "runtime": {
     "apiVersion": {
-      "compatible": "3.0.0",
+      "compatible": "4.0.0",
       "target": "4.4.0",
-      "minVersion": "3.0.0"
+      "minVersion": "4.0.0"
     }
   },
   "permissions": [
     "device:os.alarm",
     "device:os.notification",
-    "device:os.local_storage"
+    "device:os.local_storage",
+    "device:os.bg_service"
   ],
   "targets": {
     "balance3": {
@@ -34,7 +35,8 @@
         },
         "app-service": {
           "services": [
-            "app-service/alert"
+            "app-service/alert",
+            "app-service/ring"
           ]
         },
         "app-widget": {

@@ -9,6 +9,7 @@ import { formatTime, getPendingAlert, getProgress, getStageOffsets, MAX_MINUTES,
 
 import { color } from '../lib/theme'
 import { playAlertVibration } from '../lib/haptics'
+import { startRingingService, stopRingingService } from '../lib/ring-control'
 
 const ROWS = 3
 const TOTAL = -1
@@ -90,6 +91,9 @@ function renderList() {
   button('Avvia', 115, 370, 250, 58, () => {
     try {
       session = startSession(plan)
+      startRingingService(session, true, () => {
+        showError('Vibrazione continua non attiva. Avvisi brevi abilitati.')
+      })
       renderSession()
     } catch (error) {
       showError(error.message)
@@ -200,6 +204,7 @@ function renderPending(alert) {
 
   button('OK, visto', 88, 290, 304, 70, () => {
     session = acknowledgeAlert(sessionStart, alert.at)
+    if (session && session.acknowledgedAt === session.end) stopRingingService()
     renderSession()
   }, true, 31)
 
@@ -241,6 +246,7 @@ function renderRun() {
   let lastAngle
   button('Interrompi', 120, 335, 240, 62, () => {
     stopSession()
+    stopRingingService()
     session = null
     renderList()
   })
@@ -285,6 +291,9 @@ Page({
   build() {
     plan = readPlan()
     session = readSession()
+    if (session && (session.end > Date.now() || getPendingAlert(session, Date.now()))) {
+      startRingingService(session, false)
+    }
     offset = 0
     onGesture(gesture => {
       if (screen === 'picker' && gesture === GESTURE_RIGHT) {

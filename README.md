@@ -2,7 +2,7 @@
 
 Mini app per Amazfit Balance 3. Imposti la durata della pausa e una sequenza di sveglie. Per esempio, una pausa da 60 minuti con tappe da 30, 10 e 10 minuti avvisa dopo 30, 40 e 50 minuti, poi alla fine dell’ora.
 
-**Versione 0.5.1.** Ogni avviso richiede **OK, visto**. Il countdown continua durante l’attesa. L’app conserva le durate sul dispositivo.
+**Versione 0.6.0.** Ogni avviso richiede **OK, visto**. Il countdown continua durante l’attesa. L’app conserva le durate sul dispositivo.
 
 ## Installare sul Balance 3
 
@@ -33,11 +33,11 @@ Tocca **Totale** per cambiare la durata oppure tocca una sveglia per modificarla
 
 Dopo **Avvia**, le sveglie partono in sequenza dall’alto verso il basso. Ogni durata parte alla scadenza della precedente. **Interrompi** termina la sessione e annulla gli avvisi rimanenti.
 
-Ogni avviso resta in sospeso fino a **OK, visto**. Se sei al quadrante, tocca **Apri avviso** nella notifica oppure apri Lunch Break dalla scorciatoia. Il promemoria parte alla prima occasione utile del ciclo di un minuto. Il timer continua e, quando scade una sveglia successiva, l’avviso più recente prende il posto del precedente. Anche il finale resta da confermare.
+Al primo **Avvia**, autorizza il servizio in background se Zepp OS te lo chiede. La vibrazione ripetuta del timer continua fino a **OK, visto**, compreso il finale. Dal quadrante, tocca **Apri avviso** nella notifica oppure apri Lunch Break dalla scorciatoia. Il timer continua durante l’attesa. Se scatta una nuova sveglia mentre stai già confermando, compare l’avviso più recente.
 
-Le sveglie usano due impulsi lunghi e il finale ne usa tre. Se il firmware rifiuta la sequenza, l’app ripiega sulla vibrazione lunga integrata. La notifica mantiene anche la vibrazione di sistema. Apri **Totale → Test vibrazione** per sentire il segnale finale con l’app aperta.
+Se il servizio in background non è disponibile, restano attivi gli avvisi brevi e i richiami periodici. **Totale → Test vibrazione** riproduce un campione finito.
 
-Per provare entrambi i segnali, imposta 2 minuti totali con una sveglia da 1 minuto. Avvia la pausa, torna al quadrante e lascia spegnere lo schermo. Se non senti gli impulsi, controlla il Centro notifiche per vedere se sono arrivati gli avvisi e prova con Non disturbare disattivato.
+Per provare il nuovo comportamento, imposta 2 minuti totali con una sveglia da 1 minuto. Avvia la pausa, torna al quadrante e lascia spegnere lo schermo. Lascia vibrare per qualche secondo, premi **OK, visto** e controlla che si fermi subito. Ripeti la conferma al finale.
 
 ## Ricompilare
 
