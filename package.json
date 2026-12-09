@@ -1,6 +1,6 @@
 {
   "name": "lunch-break-balance3",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "scripts": {
     "build": "zeus build",

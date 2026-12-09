@@ -1,7 +1,5 @@
 import { notify } from '@zos/notification'
-import {
-  Vibrator, VIBRATOR_SCENE_DURATION_LONG, VIBRATOR_SCENE_STRONG_REMINDER
-} from '@zos/sensor'
+import { playAlertVibration } from '../lib/haptics'
 import { readSession } from '../lib/storage'
 import { getAlerts, getPendingAlert } from '../lib/timing'
 
@@ -49,14 +47,6 @@ AppService({
       vibrate: 5
     })
 
-    try {
-      const vibrator = new Vibrator()
-      vibrator.start({
-        mode: final ? VIBRATOR_SCENE_DURATION_LONG : VIBRATOR_SCENE_STRONG_REMINDER
-      })
-    } catch (error) {
-      // The notification retains its own vibration if direct motor control is unavailable.
-      console.log('Lunch Break: vibrazione diretta non disponibile', error)
-    }
+    playAlertVibration(final)
   }
 })

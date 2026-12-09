@@ -8,6 +8,7 @@ import { readPlan, readSession, writePlan } from '../lib/storage'
 import { formatTime, getPendingAlert, getProgress, getStageOffsets, MAX_MINUTES, sumSteps } from '../lib/timing'
 
 import { color } from '../lib/theme'
+import { playAlertVibration } from '../lib/haptics'
 
 const ROWS = 3
 const TOTAL = -1
@@ -164,7 +165,12 @@ function renderPicker() {
 
   if (!editor.isTotal) editor.when = label('', 274, 32, 21, color.accent)
   button('Salva', 108, 309, 264, 54, () => savePicker(), true, 28)
-  if (editor.isTotal || editor.isNew) {
+  if (editor.isTotal) {
+    button('Indietro', 108, 369, 114, 50, renderList, false, 20)
+    button('Test vibrazione', 230, 369, 142, 50, () => {
+      if (!playAlertVibration(true)) showError('Vibrazione diretta non disponibile.')
+    }, false, 17)
+  } else if (editor.isNew) {
     button('Indietro', 143, 369, 194, 50, renderList, false, 23)
   } else {
     button('Indietro', 107, 369, 129, 50, renderList, false, 21)
