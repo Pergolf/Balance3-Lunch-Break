@@ -10,6 +10,7 @@ import { formatTime, getPendingAlert, getProgress, getStageOffsets, MAX_MINUTES,
 import { color } from '../lib/theme'
 import { playAlertVibration } from '../lib/haptics'
 import { startRingingService, stopRingingService } from '../lib/ring-control'
+import { isRingServiceRunning } from '../lib/ring-service'
 
 const ROWS = 3
 const TOTAL = -1
@@ -200,9 +201,10 @@ function renderPending(alert) {
   const sessionStart = session.start
   label('Avviso da confermare', 67, 38, 27, color.accent)
   label(final ? 'Time’s up!' : 'Sveglia ' + alert.number, 126, 67, 47)
-  const detail = label('', 214, 40, 26, color.muted)
+  const detail = label('', 210, 38, 26, color.muted)
+  const ringStatus = label('', 252, 29, 19, color.accent)
 
-  button('OK, visto', 88, 290, 304, 70, () => {
+  button('OK, visto', 88, 300, 304, 70, () => {
     session = acknowledgeAlert(sessionStart, alert.at)
     if (session && session.acknowledgedAt === session.end) stopRingingService()
     renderSession()
@@ -223,9 +225,15 @@ function renderPending(alert) {
       detail.setProperty(prop.TEXT, text)
       lastText = text
     }
+    const status = isRingServiceRunning() ? 'Sveglia attiva' : 'Solo richiami brevi'
+    if (status !== lastStatus) {
+      ringStatus.setProperty(prop.TEXT, status)
+      lastStatus = status
+    }
   }
 
   let lastText
+  let lastStatus
   refresh = setInterval(tick, 500)
   tick()
 }
