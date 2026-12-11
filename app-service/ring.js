@@ -1,21 +1,21 @@
 import { exit } from '@zos/app-service'
 import { createSysTimer, stopTimer } from '@zos/timer'
-import { Vibrator, VIBRATOR_SCENE_DURATION_LONG } from '@zos/sensor'
+import { Vibrator } from '@zos/sensor'
+import { startSustainedVibration } from '../lib/haptics'
 import { sendAlert } from '../lib/alert-message'
 import { readSession } from '../lib/storage'
 import { getAlerts, getPendingAlert } from '../lib/timing'
 
 const ACK_CHECK_MS = 300
-const PULSE_INTERVAL_MS = 1200
 let timer
 let vibrator
-let pulseActive = false
-let nextPulseAt = 0
+let motorActive = false
+let renewAt = 0
 let lastAnnounced = 0
 
 function stopMotor() {
-  if (!pulseActive) return
-  pulseActive = false
+  if (!motorActive) return
+  motorActive = false
   vibrator.stop()
 }
 
@@ -65,19 +65,18 @@ function sync() {
           console.log('Lunch Break: notifica non disponibile', error)
         }
       }
-      if (now >= nextPulseAt) {
+      if (now >= renewAt) {
         stopMotor()
         vibrator = vibrator || new Vibrator()
-        vibrator.start({ mode: VIBRATOR_SCENE_DURATION_LONG })
-        pulseActive = true
-        nextPulseAt = now + PULSE_INTERVAL_MS
+        renewAt = now + startSustainedVibration(vibrator)
+        motorActive = true
       }
-      schedule(Math.min(ACK_CHECK_MS, nextPulseAt - now))
+      schedule(Math.min(ACK_CHECK_MS, renewAt - now))
       return
     }
 
     stopMotor()
-    nextPulseAt = 0
+    renewAt = 0
     const next = session && getAlerts(session).find(alert => alert.at > now)
     if (next) schedule(next.at - now)
     else terminate()
@@ -90,7 +89,7 @@ function sync() {
 AppService({
   onInit() {
     lastAnnounced = 0
-    nextPulseAt = 0
+    renewAt = 0
     sync()
   },
   onDestroy: cleanup

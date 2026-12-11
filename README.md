@@ -2,7 +2,7 @@
 
 Mini app per Amazfit Balance 3. Imposti la durata della pausa e una sequenza di sveglie. Per esempio, una pausa da 60 minuti con tappe da 30, 10 e 10 minuti avvisa dopo 30, 40 e 50 minuti, poi alla fine dell’ora.
 
-**Versione 0.6.1.** Ogni avviso richiede **OK, visto**. Il countdown continua durante l’attesa. L’app conserva le durate sul dispositivo.
+**Versione 0.6.2.** Ogni avviso richiede **OK, visto**. Il countdown continua durante l’attesa. L’app conserva le durate sul dispositivo.
 
 ## Installare sul Balance 3
 
@@ -33,9 +33,9 @@ Tocca **Totale** per cambiare la durata oppure tocca una sveglia per modificarla
 
 Dopo **Avvia**, le sveglie partono in sequenza dall’alto verso il basso. Ogni durata parte alla scadenza della precedente. **Interrompi** termina la sessione e annulla gli avvisi rimanenti.
 
-Al primo **Avvia**, autorizza il servizio in background se Zepp OS te lo chiede. Il servizio rilancia un impulso forte da un secondo ogni 1,2 secondi finché premi **OK, visto**, anche al finale. Dal quadrante, tocca **Apri avviso** nella notifica oppure apri Lunch Break dalla scorciatoia. Il timer continua durante l’attesa. Se scatta una nuova sveglia mentre stai già confermando, compare l’avviso più recente.
+Al primo **Avvia**, autorizza il servizio in background se Zepp OS te lo chiede. Il servizio richiede una vibrazione sostenuta da tre secondi e la rinnova prima della scadenza, fino a **OK, visto**, anche al finale. La resa al polso dipende da come il firmware rinnova il comando al motore. Dal quadrante, tocca **Apri avviso** nella notifica oppure apri Lunch Break dalla scorciatoia. Il timer continua durante l’attesa. Se scatta una nuova sveglia mentre stai già confermando, compare l’avviso più recente.
 
-Se il servizio in background non è disponibile, la schermata di conferma indica **Solo richiami brevi** e restano attivi gli avvisi brevi con i richiami periodici. **Totale → Test vibrazione** riproduce un campione finito.
+Se il servizio in background non è disponibile, la schermata di conferma indica **Solo richiami brevi** e restano attivi gli avvisi brevi con i richiami periodici. **Totale → Test vibrazione** riproduce un campione della stessa modalità, della durata di tre secondi se supportata.
 
 Per provare il nuovo comportamento, imposta 2 minuti totali con una sveglia da 1 minuto. Avvia la pausa, torna al quadrante e lascia spegnere lo schermo. Lascia vibrare per qualche secondo, premi **OK, visto** e controlla che si fermi subito. Ripeti la conferma al finale.
 

@@ -8,7 +8,7 @@ import { readPlan, readSession, writePlan } from '../lib/storage'
 import { formatTime, getPendingAlert, getProgress, getStageOffsets, MAX_MINUTES, sumSteps } from '../lib/timing'
 
 import { color } from '../lib/theme'
-import { playAlertVibration } from '../lib/haptics'
+import { playSustainedSample } from '../lib/haptics'
 import { startRingingService, stopRingingService } from '../lib/ring-control'
 import { isRingServiceRunning } from '../lib/ring-service'
 
@@ -173,7 +173,7 @@ function renderPicker() {
   if (editor.isTotal) {
     button('Indietro', 108, 369, 114, 50, renderList, false, 20)
     button('Test vibrazione', 230, 369, 142, 50, () => {
-      if (!playAlertVibration(true)) showError('Vibrazione diretta non disponibile.')
+      if (!playSustainedSample()) showError('Vibrazione diretta non disponibile.')
     }, false, 17)
   } else if (editor.isNew) {
     button('Indietro', 143, 369, 194, 50, renderList, false, 23)
